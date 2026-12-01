@@ -1,39 +1,115 @@
-/* Styles for the A4 CV that tools/build-cv-pdf.sh renders with WeasyPrint. */
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap");
-@page { size: A4; margin: 0; background: linear-gradient(90deg, #bcd8ef 74mm, #e3eef8 74mm); }
+/* A4 CV rendered by tools/build-cv-pdf.sh with WeasyPrint.
+   Matches the layout of the hand-made CV (Alen_Tisljar.pdf), without the
+   photo and street address. All sizes are in pt, taken from that PDF.
+   Vertical gaps: margin = wanted distance between text tops - line-height
+   of the line above (+/- half-leading), so the text lands where it did. */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap");
+
+@page {
+  size: A4;
+  margin: 0;
+  background: linear-gradient(90deg, #bfdbf0 238pt, #dceef8 238pt);
+}
 html, body { margin: 0; }
 .cv-print {
-  width: 210mm;
-  display: grid; grid-template-columns: 74mm 136mm;
-  color: #1d2733;
-  font-family: "Poppins", "Segoe UI", Arial, sans-serif; font-size: 10.5px; line-height: 1.42;
+  width: 595.3pt;
+  display: grid; grid-template-columns: 238pt 357.3pt;
+  font-family: "Poppins", sans-serif;
+  color: #1f2328;
 }
 .cv-print * { box-sizing: border-box; }
-.cv-side { padding: 26px 20px 20px 24px; display: flex; flex-direction: column; gap: 14px; }
-.cv-main { padding: 22px 26px 20px 22px; display: flex; flex-direction: column; gap: 14px; }
-.cv-name { text-align: center; padding-block: 6px 4px; }
-.cv-name h1 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: 0.02em; color: #1d2733; }
-.cv-name p { margin: 0; font-size: 12px; }
-.cv-contact { display: grid; gap: 3px; }
-.cv-contact div { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 6px; align-items: center; }
-.cv-contact svg { width: 11px; height: 11px; }
-.cv-contact a { color: inherit; text-decoration: none; }
-.cv-h {
-  margin: 0 0 5px; font-size: 11px; font-weight: 600; letter-spacing: 0.32em; color: #12202e;
+.cv-print p, .cv-print h1, .cv-print h2, .cv-print h3, .cv-print ul { margin: 0; padding: 0; }
+
+/* Text styles */
+.cv-h { font-size: 10.5pt; line-height: 14.7pt; font-weight: 700; letter-spacing: 3.2pt; }
+.cv-main .cv-h { letter-spacing: 3.6pt; }
+.cv-text { font-size: 8.7pt; line-height: 12.3pt; font-weight: 300; color: #3d4650; }
+
+/* ---------- Sidebar: text from x=18pt to 224pt ---------- */
+.cv-side { padding: 27pt 15pt 18pt 18pt; }
+.cv-name { margin: 0 -17pt 0 -18pt; text-align: center; }
+.cv-name h1 { font-size: 14pt; line-height: 19.6pt; font-weight: 500; }
+.cv-name p { margin-top: -2.4pt; font-size: 10.5pt; line-height: 14.7pt; font-weight: 400; }
+
+.cv-contact { margin-top: 10.34pt; }
+.cv-contact div {
+  display: grid; grid-template-columns: 16pt minmax(0, 1fr); align-items: center;
+  font-size: 8.7pt; line-height: 15.3pt; font-weight: 300; color: #3d4650;
 }
-.cv-print p { margin: 0; }
-.cv-sub { font-weight: 600; }
-.cv-edu { display: grid; gap: 8px; }
-.cv-edu div { border-left: 2px solid #6b8aa6; padding-left: 10px; }
-.cv-edu b { font-weight: 500; font-size: 11.5px; display: block; }
-.cv-job { display: block; padding-left: 14px; border-left: 2px solid #6b8aa6; position: relative; break-inside: avoid; }
-.cv-job::before { content: ""; position: absolute; left: -6px; top: 3px; width: 10px; height: 10px; border-radius: 50%; background: #6b8aa6; }
-.cv-job h3 { margin: 0; font-size: 12px; font-weight: 500; }
-.cv-meta { font-weight: 600; font-size: 9.5px; }
-.cv-list { list-style: none; margin: 2px 0 0; padding: 0; display: grid; gap: 1px; }
-.cv-list li { display: grid; grid-template-columns: 12px minmax(0, 1fr); }
-.cv-list li::before { content: "–"; }
-.cv-jobs { display: grid; gap: 10px; }
-.cv-proj { break-inside: avoid; }
-.cv-proj h3, .cv-cert b { margin: 0; font-size: 10.5px; font-weight: 600; }
-.cv-block { display: grid; gap: 6px; }
+/* icons sit 1.5pt above the text's centre, like the reference */
+.cv-contact svg { justify-self: start; margin-bottom: 3pt; }
+.cv-contact .i-pin { width: 7.4pt; height: 10pt; margin-left: 0.8pt; margin-bottom: 1.8pt; }
+.cv-contact .i-mail { width: 8.6pt; height: 6.4pt; margin-left: 0.3pt; margin-bottom: 3.8pt; }
+.cv-contact .i-in { width: 8.4pt; height: 8.4pt; margin-left: 0.3pt; }
+.cv-contact a { color: inherit; text-decoration: none; }
+
+.cv-side .cv-h { margin-top: 7.46pt; }
+.cv-side .cv-contact + .cv-h { margin-top: 5.96pt; }
+.cv-side .cv-h + .cv-text { margin-top: 0.84pt; }
+
+.cv-skill + .cv-skill { margin-top: 2.06pt; }
+.cv-side .cv-h + .cv-skill { margin-top: 2.9pt; }
+.cv-skill b { display: block; font-size: 8.3pt; line-height: 11.62pt; font-weight: 500; }
+.cv-skill .cv-text { margin-top: -0.68pt; }
+
+/* Education: dot timeline, text at x=31pt, dots centred on x=22pt */
+.cv-side .cv-h + .cv-edu { margin-top: 0.8pt; }
+.cv-edu b { display: block; font-size: 10.8pt; line-height: 15.12pt; font-weight: 500; }
+.cv-edu span { display: block; margin-top: -1.02pt; font-size: 8.2pt; line-height: 11.48pt; font-weight: 400; }
+.cv-edu + .cv-h { margin-top: 12.42pt !important; }
+
+/* ---------- Main column: text from x=258pt to 577.3pt ---------- */
+.cv-main { padding: 27pt 18pt 18pt 20pt; }
+.cv-main .cv-h + .cv-jobs { margin-top: 0.8pt; }
+.cv-main .cv-h + .cv-block { margin-top: 1.9pt; }
+.cv-main .cv-block + .cv-h { margin-top: 9.07pt; }
+.cv-main .cv-jobs + .cv-h { margin-top: 12.07pt; }
+
+/* Experience: dot timeline, text at x=273pt, dots centred on x=262pt */
+.cv-job h3 { font-size: 10.8pt; line-height: 15.12pt; font-weight: 500; }
+.cv-print .cv-meta { margin-top: -1.02pt; font-size: 8.2pt; line-height: 11.48pt; font-weight: 400; white-space: pre; }
+.cv-meta + .cv-list { margin-top: 2.15pt; }
+
+/* Timeline: a 7.2pt dot 7pt below each title's top, joined by a 0.9pt
+   line. Nothing is positioned, so the PDF text keeps its reading order:
+   - each entry's box starts at its dot's centre (title pulled up 7pt)
+     and its left border is the line down to the next entry's box;
+   - the dot is an inline-block at the start of the title.
+   Dots are centred on x=22pt (education) and x=262pt (jobs). */
+.cv-edu div, .cv-job {
+  display: flow-root; /* keep the title's -7pt margin inside the box */
+  margin-left: 3.55pt;
+  border-left: 0.9pt solid #7a7f85;
+}
+.cv-edu div:last-child, .cv-job:last-child { border-left-color: transparent; }
+.cv-edu div:first-child, .cv-job:first-child { margin-top: 7.8pt; } /* collapses with the list's 0.8pt */
+.cv-edu b, .cv-job h3 { margin-top: -7pt; }
+.cv-edu b::before, .cv-job h3::before {
+  content: ""; display: inline-block;
+  width: 7.2pt; height: 7.2pt; border-radius: 50%; background: #7a7f85;
+  vertical-align: 0.74pt; /* dot top 3.4pt below the 10.8pt title's top */
+}
+/* text at 4pt + 0.45pt + padding from the column edge: 31pt / 273pt */
+.cv-edu div { padding-left: 8.55pt; }
+.cv-job { padding-left: 10.55pt; }
+/* line reaches the next dot: gap between entries + 7pt */
+.cv-edu div:not(:last-child) { padding-bottom: 15.92pt; }
+.cv-job:not(:last-child) { padding-bottom: 15.57pt; }
+/* dot starts at x=18.4pt / 258.4pt; net width 0 so the title stays put */
+.cv-edu b::before { margin: 0 5.4pt 0 -12.6pt; }
+.cv-job h3::before { margin: 0 7.4pt 0 -14.6pt; }
+
+/* Bullets: "–  text", wrapped lines indented 7pt */
+.cv-list { list-style: none; }
+.cv-list li {
+  padding-left: 7pt; text-indent: -7pt;
+  font-size: 8.9pt; line-height: 12.2pt; font-weight: 300; color: #3d4650;
+}
+.cv-list li + li { margin-top: 1.8pt; }
+
+/* Projects and certificates */
+.cv-proj + .cv-proj { margin-top: 1.67pt; }
+.cv-proj h3, .cv-cert b { display: block; font-size: 8.8pt; line-height: 12.32pt; font-weight: 500; }
+.cv-proj h3 + .cv-list { margin-top: -0.69pt; }
+.cv-cert + .cv-cert { margin-top: 0.87pt; }
+.cv-cert p { margin-top: -0.69pt; font-size: 8.9pt; line-height: 12.2pt; font-weight: 300; color: #3d4650; }
