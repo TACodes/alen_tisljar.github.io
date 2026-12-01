@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Alen Tišljar · Software Developer</title>
+  <meta name="description" content="Alen Tišljar, software developer in Zagreb: Python, Java, Erlang and Elixir. Retro RPG-style CV with a downloadable PDF.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Poppins:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/retro.css">
+</head>
+<body>
+  <!--========== TITLE SCREEN ==========-->
+  <header class="title-screen">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="title-inner gutter">
+      <h1 class="logo">ALEN TIŠLJAR</h1>
+      <p class="subtitle">SOFTWARE DEVELOPER · ZAGREB</p>
+      <button class="press-start" id="press-start" type="button">▶ VIEW MY CV</button>
+      <p class="start-hint" aria-hidden="true"><span class="hint-key">PRESS ENTER</span><span class="hint-touch">TAP TO START</span></p>
+    </div>
+    <p class="copyright" id="copyright">© 2017 ALEN TIŠLJAR</p>
+  </header>
+
+  <!--========== GAME SCREEN ==========-->
+  <main class="game gutter" id="game">
+    <div class="game-grid">
+      <nav class="win menu" aria-label="CV sections">
+        <ul id="menu-list">
+          <li><button type="button" data-panel="status">STATUS</button></li>
+          <li><button type="button" data-panel="skills">SKILLS</button></li>
+          <li><button type="button" data-panel="quests">QUESTS</button></li>
+          <li><button type="button" data-panel="side-quests">SIDE QUESTS</button></li>
+          <li><button type="button" data-panel="items">ITEMS</button></li>
+          <li><button type="button" data-panel="records">RECORDS</button></li>
+          <li><button type="button" data-panel="save">SAVE CV</button></li>
+        </ul>
+      </nav>
+      <section class="win panel" id="panel" tabindex="-1" aria-live="polite"></section>
+    </div>
+
+    <div class="win dialog" id="dialog">
+      <p class="dialog-text">
+        <span class="sr-only" id="dialog-full"></span>
+        <span aria-hidden="true" id="dialog-typed"></span><span class="dialog-next" aria-hidden="true">▼</span>
+      </p>
+    </div>
+    <p class="hint">Use ↑ ↓ and Enter in the menu, or click.</p>
+  </main>
+
+  <script src="assets/js/cv-data.js"></script>
+  <script src="assets/js/scene.js"></script>
+  <script src="assets/js/game.js"></script>
+</body>
+</html>
