@@ -6,7 +6,7 @@ My CV as a retro 16-bit RPG title screen with synthwave colours. Press Enter (or
 
 ![Title screen: pixel-art Zagreb skyline at sunset with a "View my CV" button](assets/img/screenshot-title.png)
 
-![Game menu: Status, Skills, Quests, Side Quests, Items, Records and Save CV, with the Quest Log panel open](assets/img/screenshot-menu.png)
+![Game menu: Status, Skills, Quests, Side Quests, Items, Records and Save CV, with the Status panel and dialog box](assets/img/screenshot-menu.png)
 
 ## What's inside
 
