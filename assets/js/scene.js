@@ -97,51 +97,8 @@
     if (rand() > 0.8 && x < 168) px(x, top - 1, '#4fd1a5');
   }
 
-  // --- hero sprite: drawn at 2x the scene's resolution for finer detail ---
-  // Short dark swept-up hair, white shirt and dark tie, like Alen's photo.
-  const SPRITE = [
-   '.........KKKKKKK........',
-   '.......KKhhhHHHHK.......',
-   '......KHhhHHHHHHHK......',
-   '.....KHhHHHHHHHHHHK.....',
-   '....KHHHHHHHHHHHHHK.....',
-   '....KHHHHHHHHHHHHHK.....',
-   '....KHSSSSSSSSSSSHK.....',
-   '....KHSSSSSSSSSSSsK.....',
-   '...KsHSHHHSSSSHHHsK.....',
-   '...KsSSSESSSSSESSsK.....',
-   '...KsSSSESSSSSESSsK.....',
-   '....KSSSSSSSsSSSSsK.....',
-   '....KSSSSKWWWKSSSK......',
-   '.....KSSSSKKKSSSK.......',
-   '......KKSSSSSSKK........',
-   '........KsSSsK..........',
-   '.....KKKWWTTWWKKK.......',
-   '....KWWWWwTTwWWWWK......',
-   '...KWWWWWWTTWWWWWWK.....',
-   '...KWWWWWWTTWWWWWwK.....',
-   '..KWWKWWWWTTWWWWKwwK....',
-   '..KWWKWWWWtTWWWWKWwK....',
-   '..KWWKWWWWTTWWWWKWwK....',
-   '..KWWKWWWWWTTWWWKWwK....',
-   '..KSSKWWWWWWWWWWKSSK....',
-   '..KSSKPPPPPPPPPPKSSK....',
-   '...KK.KPPPPPPPPK.KK.....',
-   '......KPPPPPPPPK........',
-   '......KPPPpKPPpK........',
-   '......KPPPpKPPpK........',
-   '......KPPPpKPPpK........',
-   '......KPPPpKPPpK........',
-   '......KPPPpKPPpK........',
-   '......KPPPpKPPpK........',
-   '.....KBBBBKKBBBBK.......',
-   '.....KBBBBK.KBBBBK......',
-   '.....KKKKK...KKKKK......',
-  ];
-  const PAL = {
-    K: '#140828', H: '#2a1a12', h: '#4a3020', S: '#f0c09a', s: '#c98a68', E: '#140828', W: '#f6f4ff', w: '#c9c3e6',
-    T: '#1a1030', t: '#3a2f5a', P: '#2e3366', p: '#1f2348', B: '#4a2c1c'
-  };
+  // --- hero sprite (assets/js/sprite.js): drawn at 2x the scene's resolution for finer detail ---
+  const { sprite: SPRITE, palette: PAL } = HERO_SPRITE;
   const HERO = { x: 130, feet: cliff(136) };
   const FIRE = { x: 154, y: cliff(156) };
 
